@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Phishing Email Guard</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <main class="app">
+        <header class="header">
+            <div class="brand-mark" aria-hidden="true">PG</div>
+            <div>
+                <p class="eyebrow">PRIVATE, ON-DEVICE CHECK</p>
+                <h1>Phishing Email Guard</h1>
+            </div>
+        </header>
+
+        <p class="intro">Gmail messages are checked automatically when opened. You can also scan text you paste here.</p>
+        <button id="gmailScanButton" class="secondary-button" type="button">Scan open Gmail message</button>
+        <p id="gmailStatus" class="status" role="status" aria-live="polite"></p>
+        <div class="divider"><span>OR PASTE EMAIL TEXT</span></div>
+        <label for="emailText">Email text</label>
+        <textarea id="emailText" placeholder="Paste the email subject and message here…" spellcheck="false"></textarea>
+        <button id="scanButton" type="button">Scan pasted email</button>
+        <p class="privacy-note"><span aria-hidden="true">●</span> Scans run locally. Gmail is read only on mail.google.com; nothing is uploaded.</p>
+
+        <section id="results" class="results" aria-live="polite" hidden>
+            <div class="result-heading">
+                <div>
+                    <p class="eyebrow">SCAN RESULT</p>
+                    <h2 id="riskLevel"></h2>
+                </div>
+                <div class="score"><span id="riskScore">0</span><small>/ 100</small></div>
+            </div>
+            <p id="summary" class="summary"></p>
+            <ul id="topReasons" class="top-reasons" hidden></ul>
+            <h3>What we noticed</h3>
+            <ul id="findings"></ul>
+            <p class="disclaimer">This is a basic warning tool, not a guarantee. When in doubt, verify the sender using a trusted contact method and avoid opening unexpected links or attachments.</p>
+        </section>
+    </main>
+    <script src="detector.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

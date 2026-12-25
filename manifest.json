@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Phishing Email Guard",
+  "version": "1.0.0",
+  "description": "Private, on-device heuristic checks for suspicious Gmail messages and pasted email text.",
+  "permissions": [ "activeTab", "scripting", "storage" ],
+  "host_permissions": [ "https://mail.google.com/*" ],
+  "content_scripts": [
+    {
+      "matches": [ "https://mail.google.com/*" ],
+      "js": [ "detector.js", "gmail_content.js" ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Phishing Email Guard"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
